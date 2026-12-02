@@ -1,0 +1,25 @@
+# Python virtual environments
+.venv/
+.venv-linux/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Model files
+mbert_final_model/
+
+# Node dependencies
+node_modules/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db

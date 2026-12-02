@@ -1,48 +1,30 @@
-import { useLocation } from "react-router-dom";
+
+import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 import ProductStatus from "../features/analysis/components/ProductStatus";
-import IngredientList from "../features/analysis/components/IngredientList";
 import ConfidenceScore from "../features/analysis/components/ConfidenceScore";
 import ExtractedText from "../features/analysis/components/ExtractedText";
 
 import formatResult from "../features/analysis/utils/formatResult";
 
-const demoResult = {
-  productName: "Sample Food Product",
-  status: "syubhat",
-  confidence: 0.92,
-  ingredients: [
-    {
-      name: "Water",
-      category: "Other",
-      status: "halal",
-      confidence: 0.99,
-      explanation: "Sample classification data.",
-    },
-    {
-      name: "Gelatin",
-      category: "Gelatin",
-      status: "syubhat",
-      confidence: 0.87,
-      explanation: "The source of gelatin requires further verification.",
-    },
-    {
-      name: "Sugar",
-      category: "Sweetener",
-      status: "halal",
-      confidence: 0.98,
-      explanation: "Sample classification data.",
-    },
-  ],
-  extractedText: "Ingredients: Water, Gelatin, Sugar.",
-  isDemo: true,
-};
-
 function ResultPage() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const receivedResult = location.state?.result;
-  const result = formatResult(receivedResult || demoResult);
+
+  useEffect(() => {
+    if (!receivedResult) {
+      navigate("/scanner", { replace: true });
+    }
+  }, [receivedResult, navigate]);
+
+  if (!receivedResult) {
+    return null;
+  }
+
+  const result = formatResult(receivedResult);
 
   return (
     <section className="result-page">
@@ -51,13 +33,9 @@ function ResultPage() {
 
         <h1>Analysis Result</h1>
 
-        <p>Review the ingredients detected and their classification results.</p>
-
-        {result.isDemo && (
-          <span className="demo-notice">
-            Demo data — not an actual product analysis
-          </span>
-        )}
+        <p>
+          Review the composition detected from your product packaging.
+        </p>
       </div>
 
       <div className="result-content">
@@ -66,17 +44,28 @@ function ResultPage() {
           <h2>{result.productName}</h2>
         </div>
 
-        <ProductStatus status={result.status} />
+        <ProductStatus
+          status={result.status}
+          reason={result.reason}
+          matchedTerms={result.matchedTerms}
+        />
 
         <ConfidenceScore score={result.confidence} />
 
         <div className="result-section">
           <div className="result-section-header">
-            <h2>Ingredient Classification</h2>
-            <span>{result.ingredients.length} ingredients</span>
+            <h2>Analyzed Ingredients</h2>
           </div>
 
-          <IngredientList ingredients={result.ingredients} />
+          <div className="extracted-text-content">
+            {result.analyzedText ? (
+              <p>{result.analyzedText}</p>
+            ) : (
+              <p className="empty-text">
+                No ingredient composition could be extracted.
+              </p>
+            )}
+          </div>
         </div>
 
         <ExtractedText text={result.extractedText} />
@@ -84,11 +73,21 @@ function ResultPage() {
         <div className="result-disclaimer">
           <strong>Important Notice</strong>
           <p>
-            This system provides an automated analysis based on visible
-            ingredient information. The result does not represent official halal
-            certification or laboratory verification.
+            This system provides an automated prediction based on visible
+            ingredient information. Its output does not represent official
+            halal certification or laboratory verification. Ingredients
+            requiring further verification should be checked against reliable
+            sources.
           </p>
         </div>
+
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => navigate("/scanner")}
+        >
+          Analyze Another Product
+        </button>
       </div>
     </section>
   );

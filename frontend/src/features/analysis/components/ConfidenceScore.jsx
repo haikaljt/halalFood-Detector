@@ -1,7 +1,12 @@
+
 function ConfidenceScore({ score }) {
+  if (typeof score !== "number" || !Number.isFinite(score)) {
+    return null;
+  }
+
   const percentage = Math.min(
     100,
-    Math.max(0, score <= 1 ? score * 100 : score),
+    Math.max(0, score <= 1 ? score * 100 : score)
   );
 
   return (
@@ -12,7 +17,7 @@ function ConfidenceScore({ score }) {
           <p>Model prediction confidence score</p>
         </div>
 
-        <strong>{percentage.toFixed(1)}%</strong>
+        <strong>{percentage.toFixed(2)}%</strong>
       </div>
 
       <div
@@ -26,7 +31,7 @@ function ConfidenceScore({ score }) {
         <div
           className="confidence-progress"
           style={{ width: `${percentage}%` }}
-        ></div>
+        />
       </div>
     </div>
   );

@@ -69,7 +69,7 @@ function UploadZone({ onFileSelect, error }) {
           Browse Image
         </button>
 
-        <span className="upload-hint">JPG, PNG, or WEBP · Maximum 5 MB</span>
+        <span className="upload-hint">JPG, PNG, or WEBP · Maximum 10 MB</span>
       </div>
 
       {error && (

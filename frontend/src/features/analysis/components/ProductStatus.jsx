@@ -1,18 +1,20 @@
-function ProductStatus({ status }) {
+
+function ProductStatus({ status, reason, matchedTerms = [] }) {
   const statusConfig = {
     halal: {
       label: "Halal",
-      description: "No non-halal ingredients were identified in the analysis.",
+      description: "The model classified this product composition as halal.",
       className: "status-halal",
     },
     "non-halal": {
-      label: "Non-Halal",
-      description: "One or more ingredients were identified as non-halal.",
+      label: "Haram",
+      description: "The model classified this product composition as haram.",
       className: "status-non-halal",
     },
     syubhat: {
-      label: "Syubhat",
-      description: "One or more ingredients require further verification.",
+      label: "Needs Review",
+      description:
+        "Some ingredients require further verification before a conclusion can be made.",
       className: "status-syubhat",
     },
   };
@@ -26,7 +28,14 @@ function ProductStatus({ status }) {
       <div>
         <span className="product-status-label">Analysis Result</span>
         <h2>{currentStatus.label}</h2>
-        <p>{currentStatus.description}</p>
+        <p>{reason || currentStatus.description}</p>
+
+        {matchedTerms.length > 0 && (
+          <p className="matched-terms">
+            <strong>Matched terms:</strong>{" "}
+            {matchedTerms.join(", ")}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -1,38 +1,39 @@
+
 function normalizeStatus(status) {
   const normalizedStatus = String(status || "")
-    .toLowerCase()
-    .replaceAll("_", "-");
+    .toUpperCase()
+    .replaceAll("-", "_");
 
-  if (normalizedStatus === "halal") {
-    return "halal";
-  }
+  const statusMap = {
+    HALAL: "halal",
+    HARAM: "non-halal",
+    NON_HALAL: "non-halal",
+    NEEDS_REVIEW: "syubhat",
+    SYUBHAT: "syubhat",
+  };
 
-  if (normalizedStatus === "non-halal" || normalizedStatus === "nonhalal") {
-    return "non-halal";
-  }
-
-  return "syubhat";
+  return statusMap[normalizedStatus] || "syubhat";
 }
 
 function formatResult(result) {
+  if (!result) {
+    return null;
+  }
+
   return {
-    productName: result?.productName || "Unknown Product",
-    status: normalizeStatus(result?.status),
-    confidence: Number(result?.confidence ?? 0),
-    ingredients: Array.isArray(result?.ingredients)
-      ? result.ingredients.map((ingredient) => ({
-          name: ingredient.name || "Unknown Ingredient",
-          category: ingredient.category || "Uncategorized",
-          status: normalizeStatus(ingredient.status),
-          confidence:
-            typeof ingredient.confidence === "number"
-              ? ingredient.confidence
-              : null,
-          explanation: ingredient.explanation || "",
-        }))
+    productName: result.productName || "Unknown Product",
+    status: normalizeStatus(result.status),
+    reason: result.reason || "No analysis explanation provided.",
+    confidence:
+      typeof result.confidence === "number"
+        ? result.confidence
+        : null,
+    matchedTerms: Array.isArray(result.matchedTerms)
+      ? result.matchedTerms
       : [],
-    extractedText: result?.extractedText || "",
-    isDemo: Boolean(result?.isDemo),
+    analyzedText: result.analyzedText || "",
+    extractedText: result.extractedText || "",
+    isDemo: Boolean(result.isDemo),
   };
 }
 
