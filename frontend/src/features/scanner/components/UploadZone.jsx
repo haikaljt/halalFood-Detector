@@ -1,6 +1,7 @@
+
 import { useRef, useState } from "react";
 
-function UploadZone({ onFileSelect, error }) {
+function UploadZone({ onFileSelect, onOpenCamera, error }) {
   const inputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -36,7 +37,7 @@ function UploadZone({ onFileSelect, error }) {
   }
 
   function openFilePicker() {
-    inputRef.current.click();
+    inputRef.current?.click();
   }
 
   return (
@@ -59,17 +60,29 @@ function UploadZone({ onFileSelect, error }) {
 
         <h3>Upload Product Image</h3>
 
-        <p>Drag and drop your image here, or browse your files.</p>
+        <p>Choose an existing image or take a photo of your product.</p>
 
-        <button
-          type="button"
-          className="btn btn-primary upload-button"
-          onClick={openFilePicker}
-        >
-          Browse Image
-        </button>
+        <div className="upload-options">
+          <button
+            type="button"
+            className="btn btn-primary upload-button"
+            onClick={openFilePicker}
+          >
+            Upload Image
+          </button>
 
-        <span className="upload-hint">JPG, PNG, or WEBP · Maximum 10 MB</span>
+          <button
+            type="button"
+            className="btn btn-secondary camera-button"
+            onClick={onOpenCamera}
+          >
+            Take Photo
+          </button>
+        </div>
+
+        <span className="upload-hint">
+          JPG, PNG, or WEBP · Maximum 10 MB
+        </span>
       </div>
 
       {error && (

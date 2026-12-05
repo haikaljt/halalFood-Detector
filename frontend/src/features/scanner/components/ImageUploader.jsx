@@ -1,14 +1,22 @@
-import { useEffect, useRef } from "react";
+
+import { useEffect, useRef, useState } from "react";
 
 import useImageUpload from "../hooks/useImageUpload";
 import UploadZone from "./UploadZone";
+import CameraCapture from "./CameraCapture";
 import ImagePreview from "../../../components/shared/ImagePreview";
 
 function ImageUploader({ onImageChange }) {
-  const { file, previewUrl, error, handleFileSelect, removeImage } =
-    useImageUpload();
+  const {
+    file,
+    previewUrl,
+    error,
+    handleFileSelect,
+    removeImage,
+  } = useImageUpload();
 
   const inputRef = useRef(null);
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
 
   useEffect(() => {
     if (onImageChange) {
@@ -34,6 +42,11 @@ function ImageUploader({ onImageChange }) {
     removeImage();
   }
 
+  function handleCameraCapture(photoFile) {
+    handleFileSelect(photoFile);
+    setIsCameraOpen(false);
+  }
+
   return (
     <div className="image-uploader">
       <input
@@ -50,14 +63,27 @@ function ImageUploader({ onImageChange }) {
           previewUrl={previewUrl}
           onRemove={handleRemove}
           onChange={openFilePicker}
+          onTakePhoto={() => setIsCameraOpen(true)}
         />
       ) : (
-        <UploadZone onFileSelect={handleFileSelect} error={error} />
+        <UploadZone
+          onFileSelect={handleFileSelect}
+          onOpenCamera={() => setIsCameraOpen(true)}
+          error={error}
+        />
       )}
+
       {error && file && (
         <p className="upload-error" role="alert">
           {error}
         </p>
+      )}
+
+      {isCameraOpen && (
+        <CameraCapture
+          onCapture={handleCameraCapture}
+          onClose={() => setIsCameraOpen(false)}
+        />
       )}
     </div>
   );

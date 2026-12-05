@@ -1,4 +1,11 @@
-function ImagePreview({ file, previewUrl, onRemove, onChange }) {
+
+function ImagePreview({
+  file,
+  previewUrl,
+  onRemove,
+  onChange,
+  onTakePhoto,
+}) {
   const fileSize = (file.size / (1024 * 1024)).toFixed(2);
 
   return (
@@ -28,10 +35,22 @@ function ImagePreview({ file, previewUrl, onRemove, onChange }) {
             className="btn btn-secondary"
             onClick={onChange}
           >
-            Change Image
+            Upload Another
           </button>
 
-          <button type="button" className="btn btn-danger" onClick={onRemove}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={onTakePhoto}
+          >
+            Take Photo
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={onRemove}
+          >
             Remove
           </button>
         </div>
