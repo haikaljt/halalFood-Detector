@@ -238,7 +238,7 @@ def final_inference(text):
 
     return {
         "status": "HALAL",
-        "reason": "Model prediction; no listed prohibited or review ingredient indicator was detected. This is not a halal certification.",
+        "reason": "No listed prohibited or review ingredient indicator was detected. This is not a halal certification.",
         "matched_terms": [],
         "informational_terms": informational_matches,
         "confidence": prediction["confidence"],

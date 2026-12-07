@@ -29,23 +29,7 @@ function ImagePreview({
           <p className="file-size">{fileSize} MB</p>
         </div>
 
-        <div className="preview-actions">
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={onChange}
-          >
-            Upload Another
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={onTakePhoto}
-          >
-            Take Photo
-          </button>
-
+        <div className="preview-actions">      
           <button
             type="button"
             className="btn btn-danger"
