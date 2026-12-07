@@ -64,6 +64,29 @@ def startup_event():
 
 
 # ==========================================
+# RESPONSE FORMATTER
+# ==========================================
+
+def format_prediction_response(result):
+    """
+    Standardizes prediction output for frontend consumption.
+    """
+
+    return {
+        "status": result["status"],
+        "reason": result.get("reason"),
+        "message": result.get("message"),
+        "matchedTerms": result.get("matched_terms", []),
+        "reviewDetails": result.get("review_details", []),
+        "reviewNote": result.get("review_note"),
+        "recommendations": result.get("recommendations", []),
+        "informationalTerms": result.get("informational_terms", []),
+        "confidence": result.get("confidence"),
+        "decisionSource": result.get("decision_source")
+    }
+
+
+# ==========================================
 # HOME ENDPOINT
 # ==========================================
 
@@ -86,16 +109,13 @@ def predict(request: IngredientRequest):
 
         return {
             "input": request.ingredients,
-            "status": result["status"],
-            "reason": result["reason"],
-            "matched_terms": result["matched_terms"],
-            "confidence": result.get("confidence")
+            **format_prediction_response(result)
         }
 
-    except Exception as error:
+    except Exception:
         raise HTTPException(
             status_code=500,
-            detail=str(error)
+            detail="An error occurred during ingredient classification."
         )
 
 
@@ -147,10 +167,15 @@ async def analyze_image(file: UploadFile = File(...)):
         )
 
         # Step 4: Extract ingredient composition
-        # Uses adaptive extraction based on OCR bounding boxes
         ingredients_text = extract_ingredient_section(
             ocr_data
         )
+
+        if not ingredients_text or not ingredients_text.strip():
+            raise HTTPException(
+                status_code=422,
+                detail="Ingredient composition could not be extracted from the image."
+            )
 
         # Step 5: Classify ingredient composition
         prediction = await run_in_threadpool(
@@ -161,10 +186,7 @@ async def analyze_image(file: UploadFile = File(...)):
         # Step 6: Return analysis result
         return {
             "productName": file.filename or "Scanned Product",
-            "status": prediction["status"],
-            "reason": prediction["reason"],
-            "matchedTerms": prediction["matched_terms"],
-            "confidence": prediction.get("confidence"),
+            **format_prediction_response(prediction),
             "extractedText": ocr_text,
             "analyzedText": ingredients_text,
             "isDemo": False
@@ -179,10 +201,10 @@ async def analyze_image(file: UploadFile = File(...)):
             detail=str(error)
         )
 
-    except Exception as error:
+    except Exception:
         raise HTTPException(
             status_code=500,
-            detail=str(error)
+            detail="An error occurred during image analysis."
         )
 
     finally:

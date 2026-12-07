@@ -1288,7 +1288,6 @@ button {
   }
 }
 
-
 /* =========================
    SCANNER - UPLOAD OPTIONS
 ========================= */
@@ -1478,4 +1477,56 @@ button {
   .camera-controls button {
     width: 100%;
   }
+}
+
+/* NEEDS REVIEW DETAILS */
+
+.product-status-content {
+  width: 100%;
+}
+
+.review-details,
+.review-recommendations {
+  margin-top: 20px;
+}
+
+.review-details h3,
+.review-recommendations h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.review-ingredient-item {
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.review-ingredient-item strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.review-ingredient-item p,
+.review-note p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.review-recommendations ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.review-recommendations li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.review-note {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
 }

@@ -1,36 +1,91 @@
 
-function ProductStatus({ status, reason, matchedTerms = [] }) {
+function ProductStatus({
+  status,
+  reason,
+  message,
+  matchedTerms = [],
+  reviewDetails = [],
+  reviewNote,
+  recommendations = [],
+}) {
   const statusConfig = {
     halal: {
       label: "Halal",
-      description: "The model classified this product composition as halal.",
+      description:
+        "No listed prohibited or review ingredient indicator was detected.",
       className: "status-halal",
     },
     "non-halal": {
       label: "Haram",
-      description: "The model classified this product composition as haram.",
+      description:
+        "An ingredient identified by the application's rules requires attention.",
       className: "status-non-halal",
     },
     syubhat: {
-      label: "Needs Review",
+      label: "Syubhat/Perlu Verifikasi",
       description:
-        "Some ingredients require further verification before a conclusion can be made.",
+        "Status kehalalan produk belum dapat dipastikan.",
       className: "status-syubhat",
     },
   };
 
   const currentStatus = statusConfig[status] || statusConfig.syubhat;
+  const isNeedsReview = status === "syubhat";
 
   return (
     <div className={`product-status ${currentStatus.className}`}>
       <div className="product-status-indicator"></div>
 
-      <div>
+      <div className="product-status-content">
         <span className="product-status-label">Analysis Result</span>
-        <h2>{currentStatus.label}</h2>
-        <p>{reason || currentStatus.description}</p>
 
-        {matchedTerms.length > 0 && (
+        <h2>{currentStatus.label}</h2>
+
+        <p>
+          {isNeedsReview
+            ? message || currentStatus.description
+            : reason || currentStatus.description}
+        </p>
+
+        {isNeedsReview && (
+          <>
+            {reviewDetails.length > 0 && (
+              <div className="review-details">
+                <h3>Ingredients Requiring Verification</h3>
+
+                {reviewDetails.map((item, index) => (
+                  <div
+                    className="review-ingredient-item"
+                    key={`${item.ingredient}-${index}`}
+                  >
+                    <strong>{item.ingredient}</strong>
+                    <p>{item.reason}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {reviewDetails.length === 0 && reviewNote && (
+              <div className="review-note">
+                <p>{reviewNote}</p>
+              </div>
+            )}
+
+            {recommendations.length > 0 && (
+              <div className="review-recommendations">
+                <h3>Recommended Actions</h3>
+
+                <ul>
+                  {recommendations.map((recommendation, index) => (
+                    <li key={index}>{recommendation}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
+        )}
+
+        {!isNeedsReview && matchedTerms.length > 0 && (
           <p className="matched-terms">
             <strong>Matched terms:</strong>{" "}
             {matchedTerms.join(", ")}

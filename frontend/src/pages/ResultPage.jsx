@@ -29,7 +29,9 @@ function ResultPage() {
   return (
     <section className="result-page">
       <div className="result-header">
-        <span className="section-label">FOOD INGREDIENT ANALYSIS</span>
+        <span className="section-label">
+          FOOD INGREDIENT ANALYSIS
+        </span>
 
         <h1>Analysis Result</h1>
 
@@ -47,10 +49,16 @@ function ResultPage() {
         <ProductStatus
           status={result.status}
           reason={result.reason}
+          message={result.message}
           matchedTerms={result.matchedTerms}
+          reviewDetails={result.reviewDetails}
+          reviewNote={result.reviewNote}
+          recommendations={result.recommendations}
         />
 
-        <ConfidenceScore score={result.confidence} />
+        {result.confidence != null && (
+          <ConfidenceScore score={result.confidence} />
+        )}
 
         <div className="result-section">
           <div className="result-section-header">
@@ -73,11 +81,11 @@ function ResultPage() {
         <div className="result-disclaimer">
           <strong>Important Notice</strong>
           <p>
-            This system provides an automated prediction based on visible
-            ingredient information. Its output does not represent official
-            halal certification or laboratory verification. Ingredients
-            requiring further verification should be checked against reliable
-            sources.
+            This system provides an automated analysis based on
+            visible ingredient information. Its output does not
+            represent official halal certification or laboratory
+            verification. Ingredients requiring further verification
+            should be checked against reliable sources.
           </p>
         </div>
 
