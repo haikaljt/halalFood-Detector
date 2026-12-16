@@ -108,6 +108,8 @@ HARAM_TERMS = [
     r"\bdaging babi\b",
     r"\blemak babi\b",
     r"\bbabi\b",
+    r"\bsake\b",
+    r"\bwine\b",
 ]
 
 
