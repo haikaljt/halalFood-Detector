@@ -1530,3 +1530,12 @@ button {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.55);
 }
+
+.matched-term-highlight {
+  color: #dc2626;
+  background-color: #fee2e2;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+

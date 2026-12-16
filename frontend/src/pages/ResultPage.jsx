@@ -1,4 +1,3 @@
-
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
@@ -7,6 +6,30 @@ import ConfidenceScore from "../features/analysis/components/ConfidenceScore";
 import ExtractedText from "../features/analysis/components/ExtractedText";
 
 import formatResult from "../features/analysis/utils/formatResult";
+
+function highlightMatchedTerms(text, matchedTerms = []) {
+  if (!text || !matchedTerms.length) return text;
+
+  const escapedTerms = matchedTerms.map((term) =>
+    term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+  );
+
+  const regex = new RegExp(`(${escapedTerms.join("|")})`, "gi");
+
+  return text.split(regex).map((part, index) => {
+    const isMatched = matchedTerms.some(
+      (term) => part.toLowerCase() === term.toLowerCase(),
+    );
+
+    return isMatched ? (
+      <span key={index} className="matched-term-highlight">
+        {part}
+      </span>
+    ) : (
+      part
+    );
+  });
+}
 
 function ResultPage() {
   const location = useLocation();
@@ -29,15 +52,11 @@ function ResultPage() {
   return (
     <section className="result-page">
       <div className="result-header">
-        <span className="section-label">
-          FOOD INGREDIENT ANALYSIS
-        </span>
+        <span className="section-label">FOOD INGREDIENT ANALYSIS</span>
 
         <h1>Analysis Result</h1>
 
-        <p>
-          Review the composition detected from your product packaging.
-        </p>
+        <p>Review the composition detected from your product packaging.</p>
       </div>
 
       <div className="result-content">
@@ -67,7 +86,16 @@ function ResultPage() {
 
           <div className="extracted-text-content">
             {result.analyzedText ? (
-              <p>{result.analyzedText}</p>
+              <p>
+                {["non-halal", "haram"].includes(
+                  String(result.status).toLowerCase(),
+                )
+                  ? highlightMatchedTerms(
+                      result.analyzedText,
+                      result.matchedTerms || [],
+                    )
+                  : result.analyzedText}
+              </p>
             ) : (
               <p className="empty-text">
                 No ingredient composition could be extracted.
@@ -81,11 +109,10 @@ function ResultPage() {
         <div className="result-disclaimer">
           <strong>Important Notice</strong>
           <p>
-            This system provides an automated analysis based on
-            visible ingredient information. Its output does not
-            represent official halal certification or laboratory
-            verification. Ingredients requiring further verification
-            should be checked against reliable sources.
+            This system provides an automated analysis based on visible
+            ingredient information. Its output does not represent official halal
+            certification or laboratory verification. Ingredients requiring
+            further verification should be checked against reliable sources.
           </p>
         </div>
 

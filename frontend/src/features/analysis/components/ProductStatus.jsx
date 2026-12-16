@@ -1,4 +1,3 @@
-
 function ProductStatus({
   status,
   reason,
@@ -23,8 +22,7 @@ function ProductStatus({
     },
     syubhat: {
       label: "Syubhat/Perlu Verifikasi",
-      description:
-        "Status kehalalan produk belum dapat dipastikan.",
+      description: "Status kehalalan produk belum dapat dipastikan.",
       className: "status-syubhat",
     },
   };
@@ -88,7 +86,12 @@ function ProductStatus({
         {!isNeedsReview && matchedTerms.length > 0 && (
           <p className="matched-terms">
             <strong>Matched terms:</strong>{" "}
-            {matchedTerms.join(", ")}
+            {matchedTerms.map((term, index) => (
+              <span key={`${term}-${index}`}>
+                <span className="matched-term-highlight">{term}</span>
+                {index < matchedTerms.length - 1 && ", "}
+              </span>
+            ))}
           </p>
         )}
       </div>
